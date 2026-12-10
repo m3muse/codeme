@@ -42,8 +42,8 @@
 
 - 반응형 (모바일 우선, 375px~1280px+)
 - 언어 토글: `<body data-lang="ko|zh">` + `.ko` / `.zh` CSS 클래스로 전환, localStorage 저장
-- 글자 크기 토글: 우하단 고정 플로팅 버튼 (16px ↔ 22px), localStorage 저장
-- 디자인: 따뜻한 베이지/갈색 톤 (원본 마케팅 자료 매칭)
+- 글자 크기 토글: 데스크톱은 머리줄 키, 1023px 이하는 하단 고정 막대 [글자 크게][상담 문의], localStorage `fontLarge` 저장
+- 디자인: 2026-12-10 'B 청사진'으로 새로 바꿈 (모눈 파랑 바탕 + 노랑 강조 + 아이보리 종이). 명세는 `MoyaLab/Agent_Designer/handoff/codeme-site-blueprint.md`, 생성기는 `Agent_Designer/mockups/2026-12-10_codeme-site/_gen/` (`python build.py b`)
 - **Google Fonts 없음** — 중국 차단 우려로 시스템 폰트만 사용
 
 ---
