@@ -55,15 +55,23 @@
     justify-content: space-between;
   }
 
+  /* 고양이 로고 (온라인 저지와 같은 모양, D 차콜 테마 색) */
   .logo {
-    font-size: 1.25rem;
-    font-weight: 800;
-    background: var(--accent-grad);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: -0.5px;
+    display: inline-block;
+    font-family: Arial, "Arial Black", sans-serif;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.06em;
+    white-space: nowrap;
   }
+  .logo-cat { display: inline; vertical-align: baseline; height: .71875em; width: .7537em; margin: 0 .03em 0 .01em; overflow: visible; }
+  .logo .l1 { color: #6d8ef0; }
+  .logo .l2 { color: #8fa8ee; }
+  .logo .l3 { color: #f2b21b; }
+  .logo .l4 { color: #f48a1c; }
+  .logo .lc { color: #eceae3; margin: 0 .04em; }
+  .logo .l5 { color: #ff4f1a; }
+  .logo .l6 { color: #f0503c; }
 
   nav { display: flex; align-items: center; gap: 8px; }
 
@@ -125,7 +133,13 @@
   }
   .font-size-float:hover { background: rgba(0,212,170,.12); }
   /* 머리줄은 '글자 크게'를 켜도 크기가 그대로 (휴대폰에서 줄이 깨지지 않게) */
-  header .logo { font-size: 20px; white-space: nowrap; }
+  header .logo { font-size: 33.5px; } /* 브랜드 마크 예외: 대문자 높이 24px (33.5 × 0.7163) */
+  header .logo { text-decoration: none; }
+  /* 좁은 휴대폰: 로고 대문자 16px(22.3 × 0.7163), 머리줄 양옆 12px로 줄여 한 줄에 들어가게 */
+  @media (max-width: 480px) {
+    .header-inner { padding: 0 12px; }
+    header .logo { font-size: 22.3px; }
+  }
   header .lang-btn button, header .font-size-float { font-size: 14px; white-space: nowrap; }
 
   /* ── HERO ── */
@@ -580,9 +594,23 @@
 
   .track-name { font-size: 1.125rem; font-weight: 700; }
 
-  .track-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  /* 풀스택 트랙: 가운데 정렬 + 단계 사이 아래 화살표 (차례대로 배운다는 뜻) */
+  .track-steps { list-style: none; display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
+  .track-steps li + li::before {
+    content: "↓";
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+  .track-steps li + li { margin-top: 20px; }
 
   .track-steps li {
+    position: relative;
     font-size: 0.875rem;
     color: var(--text2);
     display: flex;
@@ -841,7 +869,7 @@
 <!-- HEADER -->
 <header>
   <div class="header-inner">
-    <div class="logo">CODE ME</div>
+    <a class="logo" href="#" role="img" aria-label="CODE:ME"><span class="l1">C</span><span class="l2"><svg class="logo-cat" viewBox="6.40 12.46 59.72 56.95" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M49.67 14.17C49.67 14.17 47.42 17.61 46.67 18.5C46.2 19.05 45.17 19.5 45.17 19.5L39.83 18.5C39.83 18.5 38.64 18.04 38 17.5C36.94 16.6 33.5 13.11 33.5 13.11C33.5 13.11 32.49 14.13 32.33 15C31.92 17.31 31.44 23.89 31 27C30.62 29.69 30.06 32.28 29.67 33.67C29.46 34.42 28.67 35.33 28.67 35.33C28.67 35.33 22.78 38.03 20.83 39.11C19.19 40.03 18.25 40.8 17 41.83C15.75 42.87 14.59 43.74 13.33 45.33C11.99 47.03 9.97 49.94 8.94 52C7.92 54.06 7.46 56.14 7.17 57.67C6.9 59.04 7.17 61.17 7.17 61.17C7.17 61.17 7.64 62.75 8.17 63.5C8.69 64.25 9.25 65.1 10.33 65.67C11.72 66.39 13.97 67.33 16.5 67.83C19.03 68.33 21.89 68.58 25.5 68.67C31.47 68.81 47.62 68.78 52.33 68.67L53.78 68C53.78 68 54.27 65.19 54.17 63.83C54.06 62.47 53.41 61.46 53.17 59.83C52.89 58 52.59 55.64 52.5 52.83C52.39 49.31 51.75 42.81 52.5 38.67C53.25 34.53 57 28 57 28C57 28 54.4 24.14 53.44 22.17C52.49 20.19 51.91 17.5 51.28 16.17C50.84 15.24 49.67 14.17 49.67 14.17Z"/><path d="M64.5 62.5C64.5 62.5 65.56 63.8 65.33 64.5C65.11 65.2 64.27 66.15 63.17 66.72C62 67.33 59.81 67.87 58.33 68.17C56.86 68.46 54.33 68.5 54.33 68.5"/></g><ellipse cx="51.05" cy="27.06" rx="1.262" ry="2.338" transform="rotate(90.0 51.05 27.06)" fill="#C9A23F"/></svg></span><span class="l3">D</span><span class="l4">E</span><span class="lc">:</span><span class="l5">M</span><span class="l6">E</span></a>
     <nav>
       <a href="#courses" class="ko">커리큘럼</a><a href="#courses" class="zh">课程</a>
       <a href="#pricing" class="ko">수업료</a><a href="#pricing" class="zh">收费</a>
